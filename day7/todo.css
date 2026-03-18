@@ -1,0 +1,84 @@
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    height: 100vh;
+    margin: 0;
+  }
+
+  h1 {
+    text-align: center;
+    color: #333;
+  }
+
+  body > * {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  input {
+    width: 65%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+  }
+
+  input:focus {
+    border-color: #4a90e2;
+  }
+
+  #addTask {
+    padding: 10px 15px;
+    border: none;
+    background: #4a90e2;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  #addTask:hover {
+    background: #357bd8;
+  }
+
+  ol {
+    margin-top: 20px;
+    padding-left: 20px;
+  }
+
+  li {
+    background: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    display: inline-block;
+    width: 60%;
+  }
+
+  button {
+    margin-left: 8px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    opacity: 0.9;
+  }
+
+  /* status button colors */
+  button:nth-of-type(1) {
+    background: #f0ad4e;
+    color: white;
+  }
+
+  /* delete button */
+  button:nth-of-type(2) {
+    background: #e74c3c;
+    color: white;
+  }
+</style>

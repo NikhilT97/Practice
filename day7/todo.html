@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>todo app</title>
+
+    <link rel="stylesheet" href="./todo2.css" />
+  </head>
+  <body>
+    <h1>ToDo Application</h1>
+
+    <input type="text" placeholder="enter Task" id="task" />
+    <button id="addTask">Add Task</button>
+
+    <table>
+      <thead>
+        <tr>
+          <td>Task</td>
+          <td>Status</td>
+          <td>delete</td>
+        </tr>
+      </thead>
+      <tbody id="list"></tbody>
+    </table>
+  </body>
+</html>
+
+<script>
+  let taskinput = document.getElementById("task");
+  let add = document.getElementById("addTask");
+  let tbody = document.getElementById("list");
+
+  let todoArr = JSON.parse(localStorage.getItem("todos")) || [];
+
+  //   console.log(memory)
+
+  add.addEventListener("click", () => {
+    if (taskinput.value == "") {
+      return;
+    }
+
+    list.innerHTML = "";
+    let todoObj = {
+      task: taskinput.value,
+      status: true,
+    };
+
+    todoArr.push(todoObj);
+
+    localStorage.setItem("todos", JSON.stringify(todoArr));
+    taskinput.value = "";
+
+    renderData();
+  });
+
+  function renderData() {
+    list.innerHTML = "";
+
+    todoArr.forEach((todo, index) => {
+      let tr = document.createElement("tr");
+
+      let td = document.createElement("td");
+      td.textContent = todo.task;
+
+      let td2 = document.createElement("td");
+      td2.innerHTML = `<button>${todo.status ? "pending" : "completed"} </button>`;
+
+      let td3 = document.createElement("td");
+      td3.innerHTML = `<button id="dlt" > delete </button>`;
+
+      td3.addEventListener("click", () => {
+        console.log("delete clicked");
+
+        todoArr.splice(index, 1);
+
+        localStorage.setItem("todos", JSON.stringify(todoArr));
+
+        renderData();
+      });
+
+      td2.addEventListener("click", (e) => {
+        console.log("status button clicked");
+
+        todoArr[index].status = !todoArr[index].status;
+
+        localStorage.setItem("todos", JSON.stringify(todoArr));
+        console.log("status fliped", todoArr[index].status);
+
+        renderData();
+      });
+
+      tr.append(td, td2, td3);
+
+      tbody.append(tr);
+    });
+  }
+
+  renderData();
+</script>
